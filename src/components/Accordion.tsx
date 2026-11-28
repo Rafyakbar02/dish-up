@@ -62,7 +62,12 @@ export default function Accordion({ item, onToggle, isOpen, isFav }: AccordionPr
           <p>{item.description}</p>
           <p>{item.kcal} kcal | serves {item.base}</p>
           <div class="button-group">
-            <button>+ Add to list</button>
+            <button 
+              style={{ cursor: 'pointer' }}
+              onClick={() => actions.setCart(item.id, item.base)}
+            >
+              + Add to list
+            </button>
             <Link class="link-button" href={`/recipe/${item.id}`}>Open full recipe</Link>
           </div>
         </div>

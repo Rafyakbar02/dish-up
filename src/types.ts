@@ -19,3 +19,8 @@ export type Recipe = {
     steps: string[];
     addedByName: string;
 };
+
+export type CartItem = {
+    recipeId: string;
+    servings: number;
+}
