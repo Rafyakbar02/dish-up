@@ -16,6 +16,13 @@
         border: var(--cobalt-outlines);
         font-weight: bold;
         font-size: .75rem;
+        color: var(--cobalt);
+        cursor: pointer;
+
+        &.active {
+            background-color: var(--cobalt);
+            color: white;
+        }
     }
 }
 
@@ -25,4 +32,5 @@
     border: var(--cobalt-outlines);
     font-weight: bold;
     font-size: .75rem;
+    color: var(--cobalt);
 }
