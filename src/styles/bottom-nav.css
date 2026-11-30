@@ -31,4 +31,9 @@
     font-weight: 600;
     border: 0;
     text-decoration: none;
+
+	&.active {
+		background-color: var(--cobalt);
+		color: white;
+	}
 }
