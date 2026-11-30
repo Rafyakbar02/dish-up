@@ -1,6 +1,6 @@
 export default function WeeklyPlan() {
     return (
-        <section style={{ marginBottom: '96px', padding: '1rem' }}>
+        <section style={{ marginBottom: '96px' }}>
             <h1 style={{
                 fontSize: '2em',
                 lineHeight: 0,

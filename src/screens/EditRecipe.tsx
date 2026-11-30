@@ -2,7 +2,7 @@ import { Link } from 'wouter-preact'
 
 export default function EditRecipe() {
     return (
-        <section style={{ marginBottom: '96px', padding: '1rem' }}>
+        <section style={{ marginBottom: '96px' }}>
             <div style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <Link href='/'>Back</Link>
                 <button>Save Changes</button>
