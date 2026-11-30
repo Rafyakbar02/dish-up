@@ -24,3 +24,13 @@ export type CartItem = {
     recipeId: string;
     servings: number;
 }
+
+export type LogEntry = {
+    id: string;
+    recipeId: string;
+    recipeName: string;
+    date: string;
+    rating: number;
+    again: boolean;
+    note: string;
+};
