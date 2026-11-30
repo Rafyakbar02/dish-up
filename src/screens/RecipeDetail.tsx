@@ -5,6 +5,7 @@ import { useState } from "preact/hooks";
 import { format, scaled, limitServings } from "../lib/scale";
 import BackButton from "../components/BackButton";
 import FavButton from "../components/FavButton";
+import "../styles/recipe-detail.css";
 
 export default function RecipeDetail() {
     const { id } = useParams<{ id: string }>();
@@ -13,6 +14,15 @@ export default function RecipeDetail() {
     const isFav = !!state.favs[id];
 
     const [servings, setServings] = useState(recipe ? recipe.base : 1);
+    const [added, setAdded] = useState(() => {
+        const exist = state.cart.find((c) => c.recipeId == recipe?.id);
+
+        if (exist) {
+            return true;
+        } else {
+            return false;
+        }
+    });
 
     const handleDec = () => {
         setServings(limitServings(servings - 1));
@@ -22,8 +32,13 @@ export default function RecipeDetail() {
         setServings(limitServings(servings + 1));
     };
 
+    const handleAddList = (id: string, base: number) => {
+        setAdded(true);
+        actions.setCart(id, base);
+    }
+
     return (
-        <section style={{ marginBottom: '96px', padding: '1rem' }}>
+        <section style={{ marginBottom: '96px' }}>
             <div style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <BackButton href="/" aria-label="Back to menu" />
                 <FavButton
@@ -53,6 +68,12 @@ export default function RecipeDetail() {
                             ))}
                         </ul>
                     </div>
+
+                    <button class="bottom-button" onClick={() => handleAddList(recipe.id, recipe.base)}>
+                        { added ? `Update list - ${recipe.ingredients.length} ingredients` :
+                        `Add to list - ${recipe.ingredients.length} ingredients`}
+                        
+                    </button>
                 </>
             ) : (
                 <p>Recipe not found.</p>
