@@ -1,4 +1,4 @@
-import { useParams } from "wouter-preact";
+import { Link, useParams } from "wouter-preact";
 import { useApp } from "../data/app";
 import Stepper from "../components/Stepper";
 import { useState } from "preact/hooks";
@@ -67,12 +67,23 @@ export default function RecipeDetail() {
                                 </li>
                             ))}
                         </ul>
+
+                        <Link href="/log" class="cook-button" onClick={() => actions.addLog(id)}>
+                            {'\u2713'} I cooked this
+                        </Link>
+
+                        <h2>Your tweaks</h2>
+                        <textarea 
+                            value={state.notes[id]}
+                            onChange={(e) => actions.setNote(id, e.currentTarget.value)}
+                            placeholder={"Add bit of salt and everything!"}
+                            rows={5} 
+                        />
                     </div>
 
                     <button class="bottom-button" onClick={() => handleAddList(recipe.id, recipe.base)}>
                         { added ? `Update list - ${recipe.ingredients.length} ingredients` :
                         `Add to list - ${recipe.ingredients.length} ingredients`}
-                        
                     </button>
                 </>
             ) : (

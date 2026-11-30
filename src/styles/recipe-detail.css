@@ -19,3 +19,26 @@
     color: white;
     cursor: pointer;
 }
+
+.cook-button {
+    display: flex;
+    height: 56px;
+    max-width: var(--mobile-breakpoint);
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 7px;
+    border: var(--cobalt-outlines);
+    border-radius: var(--button-radius);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cobalt);
+    justify-content: center;
+    align-items: center;
+}
+
+textarea {
+    display: block;
+    font-size: 13px;
+    resize: none;
+    width: calc(100% - 16px);;
+}

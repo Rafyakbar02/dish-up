@@ -16,13 +16,9 @@ export default function Accordion({ item, onToggle, isOpen, isFav }: AccordionPr
 	const { state, actions } = useApp();
 
 	const [added, setAdded] = useState(() => {
-		const exist = state.cart.find((c) => c.recipeId == item.id);
+		const exist = state.cart.some((c) => c.recipeId == item.id);
 
-		if (exist) {
-			return true;
-		} else {
-			return false;
-		}
+		return exist;
 	});
 
 	const handleAddToList = () => {
