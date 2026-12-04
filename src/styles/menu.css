@@ -24,13 +24,22 @@ section {
     display: flex;
     flex-direction: row;
     gap: 0.5rem;
-}
 
-.filter-button {
-    padding: 0.5rem 1rem;
-    border-radius: var(--button-radius);
-    font-weight: bold;
-    cursor: pointer;
+    button {
+        background-color: transparent;
+        padding: 0.5 rem 1rem;
+        border-radius: var(--button-radius);
+        border: var(--cobalt-outlines);
+        font-weight: bold;
+        font-size: .75rem;
+        color: var(--cobalt);
+        cursor: pointer;
+
+        &.active {
+            background-color: var(--cobalt);
+            color: white;
+        }
+    }
 }
 
 .button-group {

@@ -37,8 +37,8 @@ export default function Menu() {
             }}>MENU</h1>
 
             <div class="filter-group">
-                <button class="filter-button">All</button>
-                <button class="filter-button">Saved</button>
+                <button>All</button>
+                <button>Saved</button>
             </div>
 
             <div class="menu-group">
