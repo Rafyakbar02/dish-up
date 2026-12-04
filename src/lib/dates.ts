@@ -7,3 +7,13 @@ export const toKey = (d: Date) => {
 
     return `${year}-${month}-${date}`;
 }
+
+export const fullWeek = (from = new Date()) =>
+    Array.from({ length: 7 }, (_, i) => {
+        const date = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i);
+
+        return { key: toKey(date), date };
+    });
+
+export const dayLabel = (d: Date) =>
+    d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
