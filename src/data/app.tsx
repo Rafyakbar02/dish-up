@@ -1,6 +1,6 @@
 import { createContext } from 'preact';
 import { useContext, useReducer, useMemo } from 'preact/hooks';
-import type { CartItem, LogEntry, Recipe } from '../types';
+import type { CartItem, LogEntry, PlanEntry, Recipe } from '../types';
 import { seedRecipes } from './seed';
 import { toKey } from '../lib/dates';
 
@@ -11,6 +11,7 @@ export type AppState = {
     checked: Record<string, boolean>;
     log: LogEntry[];
     notes: Record<string, string>;
+    plan: PlanEntry[];
 };
 
 const initial: AppState = {
@@ -19,7 +20,8 @@ const initial: AppState = {
     cart: [],
     checked: {},
     log: [],
-    notes: {}
+    notes: {},
+    plan: []
 }
 
 type Action = 
@@ -32,7 +34,12 @@ type Action =
     | { type: 'setRating'; id: string; n: number }
     | { type: 'toggleAgain'; id: string }
     | { type: 'deleteLog'; id: string }
-    | { type: 'setNote'; recipeId: string; text: string };
+    | { type: 'setNote'; recipeId: string; text: string }
+    | { type: 'addMeal'; date: string, recipeId: string }
+    | { type: 'setMealServings'; id: string; n: number }
+    | { type: 'removeMeal'; id: string }
+    | { type: 'clearPlan' }
+    | { type: 'pruneOldMeals'; todayKey: string };
 
 function reducer(state: AppState, action: Action): AppState {
     switch (action.type) {
@@ -117,7 +124,42 @@ function reducer(state: AppState, action: Action): AppState {
 
             notes[action.recipeId] = action.text;
 
-            return { ...state, notes }
+            return { ...state, notes };
+        }
+        case 'addMeal': {
+            let plan = state.plan;
+            const recipe = state.recipes.find((r) => r.id == action.recipeId);
+            
+            if (recipe) {
+                const newPlan = {
+                    id: crypto.randomUUID(),
+                    date: action.date,
+                    recipeId: action.recipeId,
+                    servings: recipe.base
+                }
+
+                plan = [...plan, newPlan];
+            }
+
+            return { ...state, plan };
+        }
+        case 'setMealServings': {
+            const plan = state.plan.map((p) => p.id == action.id ? { ...p, servings: action.n } : p);
+
+            return { ...state, plan };
+        }
+        case 'removeMeal': {
+            const plan = state.plan.filter((p) => p.id !== action.id);
+
+            return { ...state, plan };
+        }
+        case 'clearPlan': {
+            return { ...state, plan: [] };
+        }
+        case 'pruneOldMeals': {
+            const plan = state.plan.filter((p) => p.date >= action.todayKey);
+
+            return { ...state, plan };
         }
         default:
             return state;
@@ -135,7 +177,12 @@ function makeActions(dispatch: (action: Action) => void) {
         setRating: (id: string, n: number) => dispatch({ type: 'setRating', id, n}),
         toggleAgain: (id: string) => dispatch({ type: 'toggleAgain', id }),
         deleteLog: (id: string) => dispatch({ type: 'deleteLog', id }),
-        setNote: (recipeId: string, text: string) => dispatch({ type: 'setNote', recipeId, text })
+        setNote: (recipeId: string, text: string) => dispatch({ type: 'setNote', recipeId, text }),
+        addMeal: (date: string, recipeId: string) => dispatch({ type: 'addMeal', date, recipeId }),
+        setMealServings: (id: string, n: number) => dispatch({ type: 'setMealServings', id, n }),
+        removeMeal: (id: string) => dispatch({ type: 'removeMeal', id }),
+        clearPlan: () => dispatch({ type: 'clearPlan' }),
+        pruneOldMeals: (todayKey: string) => dispatch({ type: 'pruneOldMeals', todayKey })
     };
 }
 

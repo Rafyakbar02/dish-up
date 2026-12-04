@@ -34,3 +34,10 @@ export type LogEntry = {
     again: boolean;
     note: string;
 };
+
+export type PlanEntry = {
+    id: string;
+    date: string;
+    recipeId: string;
+    servings: number;
+};
