@@ -31,6 +31,34 @@ export default function CookLog() {
                 lineHeight: 0,
             }}>log</h2>
 
+            {state.log.length == 0 &&
+                <div style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center'
+                }}>
+                    <h3 style={{ fontSize: '2em', lineHeight: 0 }} class="hand">no meals logged yet</h3>
+                    <p>Open a recipe and tap "I cooked this"</p>
+                    <Link
+                        href={`/`}
+                        aria-label="Browse Menu"
+                        style={{ 
+                            display: 'block', 
+                            marginTop: 10, 
+                            fontSize: 16, 
+                            fontWeight: 600, 
+                            lineHeight: 1.15,
+                            backgroundColor: 'blue',
+                            padding: '10px 20px',
+                            color: 'white',
+                            borderRadius: 35
+                        }}
+                    >
+                        Browse Menu
+                    </Link>
+                </div>
+            }
+
             {state.log.map((entry) => {
                 const inList = state.cart.some((c) => c.recipeId == entry.recipeId);
 
@@ -57,7 +85,7 @@ export default function CookLog() {
                         </div>
 
                         {entry.note && (
-                            <div style={{ marginTop: 8}}>
+                            <div style={{ marginTop: 8 }}>
                                 “{entry.note}”
                             </div>
                         )}

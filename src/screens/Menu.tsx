@@ -15,6 +15,40 @@ export default function Menu() {
 
     const { state } = useApp();
 
+    if (state.recipes.length == 0) {
+        <section>
+            <div class="menu-header">
+                <p>Hello, Chef</p>
+            </div>
+
+            <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center'
+            }}>
+                <h3 style={{ fontSize: '2em', lineHeight: 0 }} class="hand">no recipes added yet</h3>
+                <p>Add a new recipe and here we go!"</p>
+                <Link
+                    href={`/recipe/new`}
+                    aria-label="Add a recipe"
+                    style={{
+                        display: 'block',
+                        marginTop: 10,
+                        fontSize: 16,
+                        fontWeight: 600,
+                        lineHeight: 1.15,
+                        backgroundColor: 'blue',
+                        padding: '10px 20px',
+                        color: 'white',
+                        borderRadius: 35
+                    }}
+                >
+                    Browse Menu
+                </Link>
+            </div>
+        </section>
+    }
+
     return (
         <section>
             <div class="menu-header">

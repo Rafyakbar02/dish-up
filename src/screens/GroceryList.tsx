@@ -4,6 +4,7 @@ import '../index.css';
 import '../styles/grocery-list.css'
 import { format, limitServings, mergeList } from '../lib/scale';
 import { useMemo } from 'preact/hooks';
+import { Link } from 'wouter-preact';
 
 export default function GroceryList() {
     const { state, actions } = useApp();
@@ -38,8 +39,35 @@ export default function GroceryList() {
                 lineHeight: 0,
             }}>list</h2>
 
-            {cart.length == 0 ? 
-                <p>Nothing here yet</p> :
+            {state.log.length == 0 &&
+                <div style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center'
+                }}>
+                    <h3 style={{ fontSize: '2em', lineHeight: 0 }} class="hand">nothing here yet</h3>
+                    <p>Add a recipe and its ingredients land here, merged</p>
+                    <Link
+                        href={`/`}
+                        aria-label="Browse Menu"
+                        style={{
+                            display: 'block',
+                            marginTop: 10,
+                            fontSize: 16,
+                            fontWeight: 600,
+                            lineHeight: 1.15,
+                            backgroundColor: 'blue',
+                            padding: '10px 20px',
+                            color: 'white',
+                            borderRadius: 35
+                        }}
+                    >
+                        Browse Menu
+                    </Link>
+                </div>
+            }
+
+            {cart.length > 0 &&
                 <>
                     <h3>On the menu</h3>
                     {cart.map((item, i) => {
@@ -69,7 +97,7 @@ export default function GroceryList() {
                         );
                     })}
                 </>
-            }     
+            }
         </section>
     )
 }
