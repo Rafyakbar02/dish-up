@@ -23,10 +23,17 @@ export default function WeeklyPlan() {
     }
 
     const addWeekToGroceryList = () => {
+        const totals: Record<string, number> = {};
+
         for (const plan of state.plan) {
-            actions.setCart(plan.recipeId, plan.servings);
+            totals[plan.recipeId] = (totals[plan.recipeId] ?? 0) + plan.servings;
         }
-    }
+
+        for (const [recipeId, servings] of Object.entries(totals)) {
+            const existing = state.cart.find((item) => item.recipeId === recipeId);
+            actions.setCart(recipeId, servings + (existing?.servings ?? 0));
+        }
+    };
 
     return (
         <>
@@ -103,7 +110,7 @@ export default function WeeklyPlan() {
                                             </span>
                                             <span style={{ display: 'block', fontSize: 12 }}>{meal.time} min</span>
                                         </Link>
-                                        <div style={{ 
+                                        <div style={{
                                             display: 'flex'
                                         }}>
                                             <Stepper
