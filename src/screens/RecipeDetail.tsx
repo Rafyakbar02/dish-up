@@ -37,6 +37,15 @@ export default function RecipeDetail() {
         actions.setCart(id, base);
     }
 
+    if (!recipe) {
+        return (
+            <section style={{ marginBottom: '96px' }}>
+                <BackButton href="/" aria-label="Back to Menu" />
+                <p>Recipe not found</p>
+            </section>
+        )
+    }
+
     return (
         <section style={{ marginBottom: '96px' }}>
             <div style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -48,47 +57,39 @@ export default function RecipeDetail() {
                 />
             </div>
 
-            {recipe ? (
-                <>
-                    <h1 style={{ margin: '10px 0 8px', fontSize: 30, lineHeight: 1.05, fontWeight: 700 }}>{recipe.name}</h1>
-                    <div style={{ fontSize: 15, lineHeight: 1.4 }}>{recipe.description}</div>
+            <h1 style={{ margin: '10px 0 8px', fontSize: 30, lineHeight: 1.05, fontWeight: 700 }}>{recipe.name}</h1>
+            <div style={{ fontSize: 15, lineHeight: 1.4, marginBottom: 20 }}>{recipe.description}</div>
 
-                    <Stepper value={servings} onDec={handleDec} onInc={handleInc} decLabel="Decrease" incLabel="Increase" />
+            <Stepper value={servings} onDec={handleDec} onInc={handleInc} decLabel="Decrease" incLabel="Increase" />
 
-                    <div style={{ marginTop: 20 }}>
-                        <p>{recipe.kcal} kcal/serving</p>
+            <p style={{ marginTop: 20 }}>{recipe.kcal} kcal/serving</p>
 
-                        <h2>Ingredients</h2>
-                        <ul>
-                            {recipe.ingredients.map((ingredient, index) => (
-                                <li key={index}>
-                                    <p>{ingredient.name}</p>
-                                    <p>{format(scaled(ingredient.amount, recipe.base, servings))} {ingredient.unit}</p>
-                                </li>
-                            ))}
-                        </ul>
+            <h2>Ingredients</h2>
+            <ul>
+                {recipe.ingredients.map((ingredient, index) => (
+                    <li key={index}>
+                        <p>{ingredient.name}</p>
+                        <p>{format(scaled(ingredient.amount, recipe.base, servings))} {ingredient.unit}</p>
+                    </li>
+                ))}
+            </ul>
 
-                        <Link href="/log" class="cook-button" onClick={() => actions.addLog(id)}>
-                            {'\u2713'} I cooked this
-                        </Link>
+            <Link href="/log" class="cook-button" onClick={() => actions.addLog(id)}>
+                {'\u2713'} I cooked this
+            </Link>
 
-                        <h2>Your tweaks</h2>
-                        <textarea 
-                            value={state.notes[id]}
-                            onChange={(e) => actions.setNote(id, e.currentTarget.value)}
-                            placeholder={"Add bit of salt and everything!"}
-                            rows={5} 
-                        />
-                    </div>
+            <h2>Your tweaks</h2>
+            <textarea
+                value={state.notes[id]}
+                onChange={(e) => actions.setNote(id, e.currentTarget.value)}
+                placeholder={"Add bit of salt and everything!"}
+                rows={5}
+            />
 
-                    <button class="bottom-button" onClick={() => handleAddList(recipe.id, recipe.base)}>
-                        { added ? `Update list - ${recipe.ingredients.length} ingredients` :
-                        `Add to list - ${recipe.ingredients.length} ingredients`}
-                    </button>
-                </>
-            ) : (
-                <p>Recipe not found.</p>
-            )}
+            <button class="bottom-button" onClick={() => handleAddList(recipe.id, recipe.base)}>
+                {added ? `Update list - ${recipe.ingredients.length} ingredients` :
+                    `Add to list - ${recipe.ingredients.length} ingredients`}
+            </button>
         </section>
     )
 }
