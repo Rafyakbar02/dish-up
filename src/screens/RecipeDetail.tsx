@@ -6,6 +6,7 @@ import { format, scaled, limitServings } from "../lib/scale";
 import BackButton from "../components/BackButton";
 import FavButton from "../components/FavButton";
 import "../styles/recipe-detail.css";
+import { dayLabel, fullWeek } from "../lib/dates";
 
 export default function RecipeDetail() {
     const { id } = useParams<{ id: string }>();
@@ -36,6 +37,16 @@ export default function RecipeDetail() {
         setAdded(true);
         actions.setCart(id, base);
     }
+
+    const togglePlanDay = (day: string, recipeId: string) => {
+        const entry = state.plan.find((p) => p.date === day && p.recipeId === recipeId);
+
+        if (entry) {
+            actions.removeMeal(entry.id);
+        } else {
+            actions.addMeal(day, recipeId);
+        }
+    };
 
     if (!recipe) {
         return (
@@ -77,6 +88,39 @@ export default function RecipeDetail() {
             <Link href="/log" class="cook-button" onClick={() => actions.addLog(id)}>
                 {'\u2713'} I cooked this
             </Link>
+
+            <h2>Plan it!</h2>
+            <div role="group" aria-label="Days this week" style={{ display: 'flex', gap: 4, marginTop: 8 }}>
+                {fullWeek().map((day, i) => {
+                    const on = state.plan.some((p) => p.date === day.key && p.recipeId === recipe.id);
+
+                    return (
+                        <button
+                            key={i}
+                            onClick={() => togglePlanDay(day.key, recipe.id)}
+                            aria-label={`Plan for ${dayLabel(day.date)}`}
+                            aria-pressed={on}
+                            style={{
+                                flex: 'none',
+                                width: 44,
+                                height: 44,
+                                border: 'none',
+                                borderRadius: 999,
+                                fontSize: 15,
+                                fontWeight: 700,
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                cursor: 'pointer',
+                                background: on ? 'blue' : 'rgb(192, 192, 192)',
+                                //   color: on ? C.cream : C.cobalt
+                            }}
+                        >
+                            {dayLabel(day.date)[0]}
+                        </button>
+                    );
+                })}
+            </div>
 
             <h2>Your tweaks</h2>
             <textarea
