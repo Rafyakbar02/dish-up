@@ -39,7 +39,7 @@ export default function GroceryList() {
                 lineHeight: 0,
             }}>list</h2>
 
-            {state.log.length == 0 &&
+            {state.cart.length == 0 &&
                 <div style={{
                     display: 'flex',
                     flexDirection: 'column',
