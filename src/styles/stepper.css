@@ -10,7 +10,6 @@
     width: 110px;
     border-radius: var(--button-radius);
     overflow: hidden;
-    margin-top: 16px;
     background-color: var(--cobalt);
     color: var(--cream);
 }

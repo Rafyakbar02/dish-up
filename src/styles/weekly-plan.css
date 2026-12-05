@@ -1,0 +1,17 @@
+.recipe-modal {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 430px;  
+    max-height: fit-content;
+    display: 'flex';
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 24px 20px 110px; 
+    background-color: white;
+    border-radius: 28px 28px 0 0;
+}
