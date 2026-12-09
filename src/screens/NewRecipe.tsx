@@ -4,12 +4,14 @@ import { type Ingredient, type Kind } from "../types";
 import BackButton from "../components/BackButton";
 import "../styles/new-recipe.css";
 import RemoveButton from "../components/RemoveButton";
+import { useLocation } from "wouter-preact";
 
 export default function NewRecipe() {
     const { state, actions } = useApp();
+    const [location, navigate] = useLocation();
 
-    const [name, setName] = useState("");
-    const [desc, setDesc] = useState("");
+    const [name, setName] = useState<string>();
+    const [desc, setDesc] = useState<string>();
     const [minute, setMinute] = useState<number>();
     const [serving, setServing] = useState<number>(2);
     const [calories, setCalories] = useState<number>();
@@ -18,26 +20,9 @@ export default function NewRecipe() {
         { name: "", unit: "", amount: 0 }
     ]);
     const [steps, setSteps] = useState<string[]>([""]);
+    const [formError, setFormError] = useState<string>("");
 
     const categories = useMemo(() => new Set(state.recipes.map((item) => item.kind)), [state.recipes]);
-
-    console.log(categories);
-
-    const valid = () => {
-        if (!(name && desc && minute && serving && category)) {
-            return false
-        }
-
-        if (ingredients[0].name == "" && ingredients[0].amount == 0) {
-            return false
-        }
-
-        if (steps[0] == "") {
-            return false
-        }
-
-        return true
-    }
 
     const handleIngredientNameChange = (i: number, newName: string) => {
         setIngredients((prev) =>
@@ -100,29 +85,36 @@ export default function NewRecipe() {
     const handleSubmit = (e: Event) => {
         e.preventDefault();
 
-        if (!minute || !serving) {
+        if (!name || !name.trim()) {
+            setFormError("Give your recipe a name");
+            return;
+        } else if (ingredients[0].name == "") {
+            setFormError("Add at least one ingredient");
             return;
         }
 
         const newRecipe = {
             id: crypto.randomUUID(),
             name: name,
-            kind: category,
-            tags: [category],
-            time: minute,
+            kind: category || 'food',
+            tags: [category || 'food'],
+            time: minute || 30,
             kcal: calories || 0,
-            base: serving,
-            description: desc,
-            ingredients: ingredients,
-            steps: steps,
+            base: serving || 2,
+            description: desc?.trim() || "My own recipe",
+            ingredients: ingredients
+                .filter(i => i.name.trim())
+                .map(i => ({ ...i, amount: i.amount || 0, unit: i.unit.trim()})),
+            steps: steps.filter(s => s.trim()),
             addedByName: "user"
         }
 
         actions.addRecipe(newRecipe);
+        navigate("/");
     }
 
     return (
-        <section style={{ marginBottom: '96px' }}>
+        <section style={{ paddingBottom: '96px' }}>
             <BackButton href="/" />
 
             <h1 style={{
@@ -137,11 +129,11 @@ export default function NewRecipe() {
 
             <form onSubmit={handleSubmit}>
                 <label> NAME
-                    <input type="text" value={name} onChange={(e) => setName(e.currentTarget.value)} placeholder={"Banana Bread"} />
+                    <input type="text" value={name} onInput={(e) => setName(e.currentTarget.value)} placeholder={"Banana Bread"} />
                 </label>
 
                 <label> SHORT DESCRIPTION
-                    <textarea value={desc} onChange={(e) => setDesc(e.currentTarget.value)} placeholder={"What makes it yours?"} />
+                    <textarea value={desc} onInput={(e) => setDesc(e.currentTarget.value)} placeholder={"What makes it yours?"} />
                 </label>
 
                 <div className="input-group">
@@ -160,7 +152,7 @@ export default function NewRecipe() {
                 <div className="category">
                     {Array.from(categories).map((cat) => {
                         return (
-                            <button onClick={() => setCategory(cat)}>{cat}</button>
+                            <button type="button" onClick={() => setCategory(cat)}>{cat}</button>
                         )
                     })}
                 </div>
@@ -177,7 +169,7 @@ export default function NewRecipe() {
                     )
                 })}
                 <p>Unit is optional. Leave it blank for things like eggs and onions.</p>
-                <button className="secondary-button" onClick={handleAddIngredient}>+ Add ingredient</button>
+                <button type="button" className="secondary-button" onClick={handleAddIngredient}>+ Add ingredient</button>
 
                 <label>METHOD</label>
                 {steps.map((step, j) => {
@@ -189,25 +181,13 @@ export default function NewRecipe() {
                         </div>
                     )
                 })}
-                <button className="secondary-button" onClick={handleAddStep}>+ Add step</button>
+                <button type="button" className="secondary-button" onClick={handleAddStep}>+ Add step</button>
+
+                { formError && <p class="form-error" role="alert">{formError}</p>}
 
                 <button
                     className="primary-button"
-                    disabled={valid()}
                     type="submit"
-                    // style={{
-                    //     width: '100%',
-                    //     marginTop: 18,
-                    //     height: 56,
-                    //     border: 'none',
-                    //     borderRadius: 999,
-                    //     backgroundColor: 'blue',
-                    //     color: 'white',
-                    //     fontSize: 17,
-                    //     fontWeight: 600,
-                    //     textAlign: 'center',
-                    //     cursor: 'pointer'
-                    // }}
                 >
                     Save recipe
                 </button>
