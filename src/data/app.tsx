@@ -39,7 +39,8 @@ type Action =
     | { type: 'setMealServings'; id: string; n: number }
     | { type: 'removeMeal'; id: string }
     | { type: 'clearPlan' }
-    | { type: 'pruneOldMeals'; todayKey: string };
+    | { type: 'pruneOldMeals'; todayKey: string }
+    | { type: 'addRecipe'; recipe: Recipe };
 
 function reducer(state: AppState, action: Action): AppState {
     switch (action.type) {
@@ -161,6 +162,11 @@ function reducer(state: AppState, action: Action): AppState {
 
             return { ...state, plan };
         }
+        case 'addRecipe': {
+            const recipes = [...state.recipes, action.recipe];
+
+            return { ...state, recipes};
+        }
         default:
             return state;
     }
@@ -182,7 +188,8 @@ function makeActions(dispatch: (action: Action) => void) {
         setMealServings: (id: string, n: number) => dispatch({ type: 'setMealServings', id, n }),
         removeMeal: (id: string) => dispatch({ type: 'removeMeal', id }),
         clearPlan: () => dispatch({ type: 'clearPlan' }),
-        pruneOldMeals: (todayKey: string) => dispatch({ type: 'pruneOldMeals', todayKey })
+        pruneOldMeals: (todayKey: string) => dispatch({ type: 'pruneOldMeals', todayKey }),
+        addRecipe: (recipe: Recipe) => dispatch({ type: 'addRecipe', recipe })
     };
 }
 
