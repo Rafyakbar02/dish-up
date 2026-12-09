@@ -8,7 +8,7 @@ import { useLocation } from "wouter-preact";
 
 export default function NewRecipe() {
     const { state, actions } = useApp();
-    const [location, navigate] = useLocation();
+    const [_, navigate] = useLocation();
 
     const [name, setName] = useState<string>();
     const [desc, setDesc] = useState<string>();
@@ -85,7 +85,7 @@ export default function NewRecipe() {
     const handleSubmit = (e: Event) => {
         e.preventDefault();
 
-        if (!name || !name.trim()) {
+        if (!name || name.trim() == "") {
             setFormError("Give your recipe a name");
             return;
         } else if (ingredients[0].name == "") {
