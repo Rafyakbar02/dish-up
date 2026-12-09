@@ -11,6 +11,7 @@ type RemoveButtonProps = {
 export default function RemoveButton({ onClick, label, width = 44, marginTop = 0, color }: RemoveButtonProps) {
   return (
     <button
+      type="button"
       onClick={onClick}
       aria-label={label}
       style={{
