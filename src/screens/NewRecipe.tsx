@@ -95,7 +95,7 @@ export default function NewRecipe() {
 
         const newRecipe = {
             id: crypto.randomUUID(),
-            name: name,
+            name: name.trim(),
             kind: category || 'food',
             tags: [category || 'food'],
             time: minute || 30,
