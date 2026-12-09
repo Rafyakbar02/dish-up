@@ -81,6 +81,7 @@ p {
 
     label {
         flex: 1;
+        margin-top: 0;
         min-width: none;
     }
 }
@@ -152,4 +153,24 @@ p {
         flex: 1;
         min-width: 0;
     }
+}
+
+.form-error {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 4rem;
+    width: calc(100% - 2rem);
+    max-width: var(--mobile-breakpoint);
+    box-sizing: border-box;
+    margin: 1rem auto;
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1rem;
+    border-radius: var(--button-radius);
+    background-color: var(--cream);
+    border: var(--cobalt-outlines);
+    font-size: 1rem;
+    font-weight: 600;
 }
